@@ -41,9 +41,9 @@ export const RESUME = {
 
 export const STATS: { value: number; suffix?: string; label: string }[] = [
   { value: 10, label: "years in games" },
-  { value: 4, label: "studio titles" },
+  { value: 4, label: "studios" },
   { value: 2, label: "engine projects" },
-  { value: 1600, suffix: "+", label: "tests in my engine" },
+  { value: 4, label: "games in my engine" },
 ];
 
 export const BRUTAL = {
