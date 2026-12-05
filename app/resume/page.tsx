@@ -59,32 +59,6 @@ function DownloadButton({ className = "" }: { className?: string }) {
   );
 }
 
-function Portrait() {
-  return (
-    <Reveal delay={0.3} className="order-first w-36 sm:w-44 md:order-last md:col-span-4 md:ml-auto md:w-full md:max-w-[340px]">
-      <div className="panel-frame" style={{ ["--accent" as string]: "#22e0d6" }}>
-        <div className="group relative overflow-hidden rounded-[21px] bg-panel">
-          <img
-            src={asset(RESUME.photo)}
-            alt={`Portrait of ${RESUME.name}`}
-            className="aspect-square w-full object-cover saturate-[0.85] transition duration-700 group-hover:scale-105 group-hover:saturate-100"
-          />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-cyan/30 via-transparent to-magenta/40 mix-blend-overlay" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/85 via-transparent to-transparent" />
-          <div aria-hidden="true" className="art-scanlines" />
-          <div aria-hidden="true" className="corner-brackets" />
-          <p aria-hidden="true" className="absolute inset-x-5 bottom-4 hidden justify-between font-mono text-[11px] text-text/85 sm:flex">
-            <span>
-              <span className="text-cyan">▸</span> player_01
-            </span>
-            <span className="text-[#3cff8f]">● online</span>
-          </p>
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
 export default function ResumePage() {
   return (
     <>
@@ -133,7 +107,6 @@ export default function ResumePage() {
                   </ul>
                 </Reveal>
               </div>
-              <Portrait />
             </div>
           </section>
 
@@ -180,36 +153,45 @@ export default function ResumePage() {
                 >
                   {BRUTAL.title}
                 </span>
-                <div className="relative max-w-2xl">
-                  <p className="font-mono text-xs text-magenta">{BRUTAL.kicker}</p>
-                  <h2 className="mt-3 font-display text-4xl font-black uppercase sm:text-5xl">
-                    Technical production on <span className="text-magenta [text-shadow:0_0_24px_rgb(255_77_216/0.6)]">{BRUTAL.title}</span>
-                  </h2>
-                  <p className="mt-5 text-lg leading-relaxed text-muted">{BRUTAL.blurb}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {["Kitten Space Agency", "RimWorld · Waylith", "C#", "open source"].map((t) => (
-                      <li key={t} className="rounded-md border border-line bg-night px-2.5 py-1 font-mono text-xs text-muted">
-                        #{t}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    {BRUTAL.links.map((l, i) => (
-                      <a
-                        key={l.url}
-                        href={l.url}
-                        target="_blank"
-                        rel="noopener"
-                        className={`group inline-flex items-center gap-3 px-5 py-2.5 font-mono text-sm font-medium transition ${
-                          i === 0
-                            ? "cta bg-magenta text-void shadow-[0_0_28px_rgb(255_77_216/0.45)] hover:shadow-[0_0_44px_rgb(255_77_216/0.8)]"
-                            : "rounded-md border border-magenta/50 text-magenta hover:bg-magenta/10"
-                        }`}
-                      >
-                        {i === 0 ? "▶" : "↗"} {l.label}
-                      </a>
-                    ))}
+                <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
+                  <div className="max-w-2xl">
+                    <p className="font-mono text-xs text-magenta">{BRUTAL.kicker}</p>
+                    <h2 className="mt-3 font-display text-4xl font-black uppercase sm:text-5xl">
+                      Technical production on <span className="text-magenta [text-shadow:0_0_24px_rgb(255_77_216/0.6)]">{BRUTAL.title}</span>
+                    </h2>
+                    <p className="mt-5 text-lg leading-relaxed text-muted">{BRUTAL.blurb}</p>
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {["Kitten Space Agency", "RimWorld · Waylith", "C#", "open source"].map((t) => (
+                        <li key={t} className="rounded-md border border-line bg-night px-2.5 py-1 font-mono text-xs text-muted">
+                          #{t}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {BRUTAL.links.map((l, i) => (
+                        <a
+                          key={l.url}
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener"
+                          className={`group inline-flex items-center gap-3 px-5 py-2.5 font-mono text-sm font-medium transition ${
+                            i === 0
+                              ? "cta bg-magenta text-void shadow-[0_0_28px_rgb(255_77_216/0.45)] hover:shadow-[0_0_44px_rgb(255_77_216/0.8)]"
+                              : "rounded-md border border-magenta/50 text-magenta hover:bg-magenta/10"
+                          }`}
+                        >
+                          {i === 0 ? "▶" : "↗"} {l.label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
+                  <iframe
+                    src={BRUTAL.video}
+                    title="RocketWerkz studio video about BRUTAL"
+                    loading="lazy"
+                    allowFullScreen
+                    className="h-[720px] w-full max-w-[340px] justify-self-center rounded-xl border border-line bg-white"
+                  />
                 </div>
               </div>
             </div>
