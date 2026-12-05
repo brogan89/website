@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { BRUTAL, INDIE, INTERESTS, JOBS, QUALIFICATIONS, RESUME, SKILLS, STATS, type Job } from "@/lib/resume";
-import { asset } from "@/lib/asset";
 import { SOCIALS } from "@/lib/projects";
 
 // The A4 layout behind the downloadable PDF. Hidden on screen, it replaces the page when
@@ -116,11 +115,6 @@ export function ResumePrint() {
       <Sheet page={1}>
         <header className="flex items-end justify-between gap-[6mm] border-b border-line pb-[5mm]">
           <div className="flex items-center gap-[5mm]">
-            <img
-              src={asset(RESUME.photo)}
-              alt={`Portrait of ${RESUME.name}`}
-              className="size-[27mm] shrink-0 rounded-[2.5mm] border-[0.4mm] border-cyan/60 object-cover"
-            />
             <div>
               <p className="font-mono text-[7pt] text-cyan">{"// resume"}</p>
               <h1 className="mt-[1.5mm] font-display text-[30pt] leading-[0.95] font-black tracking-tight">
