@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { PastProjects } from "@/components/PastProjects";
 import { Projects } from "@/components/Projects";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       <main>
         <Hero />
         <Projects />
+        <PastProjects />
       </main>
       <Footer />
     </>

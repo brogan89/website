@@ -79,3 +79,77 @@ export const PROJECTS: Project[] = [
     accent: "#ff2fa6",
   },
 ];
+
+export type PastProject = {
+  id: string;
+  title: string;
+  studio: string;
+  years: string;
+  role: string;
+  description: string;
+  tags: string[];
+  link: string;
+  cta: string;
+  accent: string;
+  /** YouTube video id, embedded as the card's media. BRUTAL has none: it shows its logo and screenshots instead. */
+  youtube?: string;
+};
+
+// "Past projects" on the home page: shipped work from previous roles, top to bottom.
+export const PAST_PROJECTS: PastProject[] = [
+  {
+    id: "brutal",
+    title: "BRUTAL",
+    studio: "RocketWerkz",
+    years: "2024–2026",
+    role: "Senior Technical Producer",
+    description:
+      "A C# game framework built from the ground up and now open source. It powers Kitten Space Agency and is the foundation of Ludeon Studios' Waylith engine, which moved RimWorld off Unity.",
+    tags: ["c#", "framework", "open source"],
+    link: "https://ahwoo.com/brutal",
+    cta: "explore brutal",
+    accent: "#faa823",
+  },
+  {
+    id: "stationeers",
+    title: "Stationeers",
+    studio: "RocketWerkz",
+    years: "2021–2022",
+    role: "Senior Unity Programmer",
+    description:
+      "A deep space-station construction and survival sim with 6,000+ Very Positive Steam reviews. Shipped regular updates to a live game with a large, vocal community.",
+    tags: ["unity", "steam", "live game"],
+    link: "https://store.steampowered.com/app/544550/Stationeers",
+    cta: "view on steam",
+    accent: "#ff4dd8",
+    youtube: "Z6EEEshHebc",
+  },
+  {
+    id: "mrl",
+    title: "Monster Racing League",
+    studio: "Flightless",
+    years: "2022–2024",
+    role: "Senior Unity Developer",
+    description:
+      "A cross-platform multiplayer combat racer, launched into Steam Early Access in March 2023 to Very Positive reviews. Developed and supported it through its Early Access updates.",
+    tags: ["unity", "multiplayer", "steam"],
+    link: "https://youtu.be/Jfk9EDTuC4s",
+    cta: "watch on youtube",
+    accent: "#8b6bff",
+    youtube: "Jfk9EDTuC4s",
+  },
+  {
+    id: "blackout-rugby",
+    title: "Blackout Rugby",
+    studio: "Blackout Games",
+    years: "2016–2021",
+    role: "Unity Developer",
+    description:
+      "A free-to-play online multiplayer rugby management game. Nearly five years building it, through its Steam Early Access launch in December 2019 and on as a live service.",
+    tags: ["unity", "free-to-play", "online"],
+    link: "https://store.steampowered.com/app/1157960/Blackout_Rugby_Manager",
+    cta: "view on steam",
+    accent: "#f5f05a",
+    youtube: "xCRNvoCeXyk",
+  },
+];
