@@ -176,7 +176,7 @@ export const QUALIFICATIONS: Qualification[] = [
   { title: "Certificate of Media Arts (Level 4)", institution: "Waikato Institute of Technology", year: "2007" },
 ];
 
-export const INTERESTS = "Guitarist in Hamilton rock band Dolphin Drive. Still builds engines and tools for fun.";
+export const INTERESTS = "Outside work I still build engines and tools for fun.";
 
 /** Served from /public; regenerate with `npm run resume:pdf`. */
 export const RESUME_PDF = "/brogan-king-resume.pdf";
