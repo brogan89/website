@@ -31,8 +31,6 @@ export const RESUME = {
   location: "Hamilton, New Zealand",
   email: "brogan.king@outlook.com",
   website: "https://broganking.com",
-  /** Served from /public. */
-  photo: "/media/resume/brogan.jpg",
   /** Cycled by the typed line under the title. */
   roles: ["technical producer", "game developer", "engine builder", "always shipping"],
   summary:
@@ -51,6 +49,8 @@ export const BRUTAL = {
   kicker: "featured // rocketwerkz",
   blurb:
     "A C# game framework built from the ground up at RocketWerkz and now open source. It powers Kitten Space Agency and is the foundation of Ludeon Studios' Waylith engine, which moved RimWorld off Unity.",
+  /** Instagram's embed page for the studio video (a 9:16 reel), shown beside the blurb on /resume. */
+  video: "https://www.instagram.com/p/DVwag-mEvWD/embed/",
   links: [
     { label: "studio video", url: "https://www.instagram.com/p/DVwag-mEvWD/" },
     {
