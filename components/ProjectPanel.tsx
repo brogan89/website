@@ -8,7 +8,7 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export type ArtProps = { active: boolean; inView: boolean };
 
-const STATUS_LABEL = { live: "live", building: "in development" } as const;
+const STATUS_LABEL = { live: "live", building: "in development", archive: "archive" } as const;
 
 export function ProjectPanel({ project, Art, flip }: { project: Project; Art: ComponentType<ArtProps>; flip: boolean }) {
   const ref = useRef<HTMLElement>(null);

@@ -1,5 +1,5 @@
-export type Status = "live" | "building";
-export type ArtKind = "sgr" | "engine" | "dolphin" | "demoify";
+export type Status = "live" | "building" | "archive";
+export type ArtKind = "sgr" | "engine" | "dolphin" | "demoify" | "soundcloud";
 
 export type Project = {
   id: ArtKind;
@@ -41,20 +41,8 @@ export const PROJECTS: Project[] = [
     accent: "#3cff8f",
   },
   {
-    id: "dolphin",
-    index: "02",
-    title: "Dolphin Drive",
-    kicker: "rock band // hamilton, nz",
-    status: "live",
-    description: "Loud guitars, big choruses. A rock band from Hamilton, New Zealand — catch us live or spin the latest tracks.",
-    tags: ["band", "music", "live"],
-    link: "https://dolphindrive.band/",
-    cta: "hear the band",
-    accent: "#2ee6c8",
-  },
-  {
     id: "engine",
-    index: "03",
+    index: "02",
     title: "Mainframe Engine",
     kicker: "game engine // open source",
     status: "live",
@@ -67,7 +55,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "demoify",
-    index: "04",
+    index: "03",
     title: "Demoify",
     kicker: "web app // github for songs",
     status: "live",
@@ -77,6 +65,35 @@ export const PROJECTS: Project[] = [
     link: "https://demoify.app/",
     cta: "try demoify",
     accent: "#ff2fa6",
+  },
+];
+
+// "Music" at the bottom of the home page: hobbies outside game dev.
+export const HOBBIES: Project[] = [
+  {
+    id: "dolphin",
+    index: "01",
+    title: "Dolphin Drive",
+    kicker: "rock band // hamilton, nz",
+    status: "live",
+    description: "Loud guitars, big choruses. A rock band from Hamilton, New Zealand — catch us live or spin the latest tracks.",
+    tags: ["band", "music", "live"],
+    link: "https://dolphindrive.band/",
+    cta: "hear the band",
+    accent: "#2ee6c8",
+  },
+  {
+    id: "soundcloud",
+    index: "02",
+    title: "Collecting Dust",
+    kicker: "past compositions // soundcloud",
+    status: "archive",
+    description:
+      "Before game dev, I composed. 30-odd tracks from those years, many written around game ideas, including my Master of Arts (Music) project.",
+    tags: ["composition", "music", "soundcloud"],
+    link: "https://soundcloud.com/collectingdust",
+    cta: "listen on soundcloud",
+    accent: "#ff5500",
   },
 ];
 
