@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BootLog } from "./hero/BootLog";
 import { GlitchTitle } from "./hero/GlitchTitle";
 import { Marquee } from "./hero/Marquee";
@@ -26,10 +26,23 @@ export function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -120]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
+  // Once the hero is scrolled out of view, stop its animations: the SVG scene's CSS loops, glow
+  // filters and Motion tweens otherwise keep costing style, paint and script on every frame.
+  // Starts "on screen" so the server-rendered HTML shows the scene.
+  const [offscreen, setOffscreen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOffscreen(!e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section
       id="top"
       ref={ref}
+      data-offscreen={offscreen || undefined}
       className="relative flex min-h-[100svh] flex-col overflow-hidden"
       onPointerMove={(e) => {
         if (reduce || e.pointerType !== "mouse") return;
@@ -40,6 +53,7 @@ export function Hero() {
     >
       <motion.div
         className="absolute inset-0"
+        style={{ display: offscreen ? "none" : undefined }}
         initial={reduce ? false : { opacity: 0, scale: 1.08 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}

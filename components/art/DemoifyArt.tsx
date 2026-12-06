@@ -72,7 +72,7 @@ export function DemoifyArt({ active, inView }: ArtProps) {
                   ? { scaleY: active ? [h, h * 0.4, Math.min(1, h * 1.2), h] : [h * 0.8, h, h * 0.8] }
                   : { scaleY: h * 0.8 }
               }
-              transition={{ duration: active ? 0.6 : 2, repeat: Infinity, ease: "easeInOut", delay: (i % 8) * 0.06 }}
+              transition={{ duration: active ? 0.6 : 2, repeat: live ? Infinity : 0, ease: "easeInOut", delay: (i % 8) * 0.06 }}
             />
           ))}
           {live && (
