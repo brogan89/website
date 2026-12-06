@@ -51,7 +51,7 @@ export function DolphinArt({ active, inView }: ArtProps) {
                 ? { scaleY: h * 0.5 }
                 : { scaleY: [h * 0.3, h, h * 0.55, Math.min(1, h * 1.15), h * 0.3] }
             }
-            transition={{ duration: active ? 0.55 : 1.4, repeat: Infinity, ease: "easeInOut", delay: (i % 6) * 0.07 }}
+            transition={{ duration: active ? 0.55 : 1.4, repeat: reduce || !inView ? 0 : Infinity, ease: "easeInOut", delay: (i % 6) * 0.07 }}
           />
         ))}
       </div>

@@ -41,15 +41,24 @@
   inset: 0;
   z-index: -2;
   pointer-events: none;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+/* The lines drift by transform (compositor only); animating background-position repainted the
+   whole masked viewport every frame. The mask stays put on the parent. */
+.bg-grid::before {
+  content: "";
+  position: absolute;
+  inset: -56px 0 0 -56px;
   background-image:
     linear-gradient(rgb(120 130 200 / 0.06) 1px, transparent 1px),
     linear-gradient(90deg, rgb(120 130 200 / 0.06) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 100%);
   animation: grid-drift 24s linear infinite;
+  will-change: transform;
 }
 @keyframes grid-drift {
-  to { background-position: 56px 56px; }
+  to { transform: translate(56px, 56px); }
 }
 
 .scanlines {
@@ -57,13 +66,15 @@
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
-  mix-blend-mode: overlay;
+  /* Plain alpha, no blend mode: a full-screen mix-blend-mode layer forces the whole page to be
+     re-blended on every scrolled frame. */
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.015) 0 1px, transparent 1px 3px);
 }
 
 .noise {
   position: fixed;
-  inset: -50%;
+  /* Just big enough to cover the viewport through the jitter below (±3% of its own size). */
+  inset: -10%;
   z-index: 61;
   pointer-events: none;
   opacity: 0.06;
@@ -196,13 +207,15 @@
   mask-composite: exclude;
   opacity: 0;
   transition: opacity 0.4s;
-  animation: trace 3.5s linear infinite;
+  animation: trace 3.5s linear infinite paused;
   pointer-events: none;
   z-index: 2;
 }
+/* Only spin while visible: an animated custom property costs a style recalc per panel per frame. */
 .panel-frame:hover::before,
 .panel-frame:focus-within::before {
   opacity: 1;
+  animation-play-state: running;
 }
 /* Soft accent bloom behind the panel */
 .panel-frame::after {
@@ -272,6 +285,13 @@
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
+/* Hero scrolled out of view: freeze its CSS loops (title glitch, marquee, scroll cue). */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
 @keyframes scroll-cue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(250%); }

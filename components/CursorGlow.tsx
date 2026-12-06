@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import { useEffect } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -11,7 +11,6 @@ export function CursorGlow() {
   const y = useMotionValue(-600);
   const sx = useSpring(x, { stiffness: 120, damping: 20 });
   const sy = useSpring(y, { stiffness: 120, damping: 20 });
-  const background = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, rgb(139 107 255 / 0.13), rgb(34 224 214 / 0.05) 40%, transparent 70%)`;
 
   useEffect(() => {
     if (reduce) return;
@@ -25,5 +24,17 @@ export function CursorGlow() {
 
   // Always render (it sits off-screen until the pointer moves) so server and client HTML
   // match for reduced-motion users; returning null here caused a hydration error.
-  return <motion.div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 print:hidden" style={{ background }} />;
+  // A 1040px disc centred on the pointer via transform, so moving it never repaints the page.
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden">
+      <motion.div
+        className="absolute top-[-520px] left-[-520px] size-[1040px] will-change-transform"
+        style={{
+          x: sx,
+          y: sy,
+          background: "radial-gradient(520px circle at center, rgb(139 107 255 / 0.13), rgb(34 224 214 / 0.05) 40%, transparent 70%)",
+        }}
+      />
+    </div>
+  );
 }
