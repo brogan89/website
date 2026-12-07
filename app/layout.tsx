@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Orbitron, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { CursorGlow } from "@/components/CursorGlow";
 import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
-const orbitron = Orbitron({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-orbitron", display: "swap" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+// Self-hosted (Google Fonts, OFL) so CI builds don't depend on fetching fonts.google.com.
+// shortcut: latin subset only, the files next/font/google used to preload; add latin-ext if accented text appears.
+const orbitron = localFont({ src: "./fonts/orbitron-latin.woff2", weight: "700 900", variable: "--font-orbitron", display: "swap" });
+const grotesk = localFont({ src: "./fonts/space-grotesk-latin.woff2", weight: "300 700", variable: "--font-grotesk", display: "swap" });
+const jetbrains = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight: "100 800", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Brogan King // Projects",
