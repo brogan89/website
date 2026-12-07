@@ -170,3 +170,34 @@ export const PAST_PROJECTS: PastProject[] = [
     youtube: "xCRNvoCeXyk",
   },
 ];
+
+export type OpenSourceRepo = { name: string; description: string; stars: number; tags: string[]; url: string; accent: string };
+
+// "Open source" on the home page: public Unity tools on GitHub.
+// shortcut: star counts are a snapshot (Dec 2026), not fetched live; bump them by hand now and then.
+export const OPEN_SOURCE: OpenSourceRepo[] = [
+  {
+    name: "MinMaxSlider",
+    description: "A min-max range slider UI component for Unity.",
+    stars: 86,
+    tags: ["unity", "c#", "ui"],
+    url: "https://github.com/brogan89/MinMaxSlider",
+    accent: "#22e0d6",
+  },
+  {
+    name: "Golf-Mechanics",
+    description: "Golf mechanics built on Unity physics.",
+    stars: 38,
+    tags: ["unity", "c#", "physics"],
+    url: "https://github.com/brogan89/Golf-Mechanics",
+    accent: "#3cff8f",
+  },
+  {
+    name: "ScreenSwipe",
+    description: "A ScrollRect that snaps pages to the screen size. Shipped in production in Blackout Rugby Manager.",
+    stars: 28,
+    tags: ["unity", "c#", "ui"],
+    url: "https://github.com/brogan89/ScreenSwipe",
+    accent: "#f5f05a",
+  },
+];

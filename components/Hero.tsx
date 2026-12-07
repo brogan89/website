@@ -7,6 +7,7 @@ import { GlitchTitle } from "./hero/GlitchTitle";
 import { Marquee } from "./hero/Marquee";
 import { RoomScene } from "./hero/scene/RoomScene";
 import { TypedRoles } from "./hero/TypedRoles";
+import { RESUME } from "@/lib/resume";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 export function Hero() {
@@ -102,6 +103,12 @@ export function Hero() {
                 className="cta inline-flex items-center gap-2 border border-magenta/60 bg-magenta/10 px-6 py-3 font-mono text-sm text-magenta transition hover:bg-magenta/20 hover:shadow-[0_0_32px_rgb(255_77_216/0.5)]"
               >
                 github ↗
+              </a>
+              <a
+                href={`mailto:${RESUME.email}`}
+                className="cta inline-flex items-center gap-2 border border-cyan/60 bg-cyan/10 px-6 py-3 font-mono text-sm text-cyan transition hover:bg-cyan/20 hover:shadow-[0_0_32px_rgb(34_224_214/0.5)]"
+              >
+                {RESUME.email}
               </a>
             </motion.div>
           </div>
