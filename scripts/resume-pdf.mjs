@@ -1,6 +1,6 @@
-// Prints /resume from the static export (out/) to a themed A4 PDF with headless Chrome.
-// Usage: `npm run resume:pdf` (builds first). Writes public/brogan-king-resume.pdf so the
-// committed copy stays current, and out/brogan-king-resume.pdf so a fresh build ships it.
+// Prints /resume (themed) and /resume/plain (ATS-friendly) from the static export (out/) to A4
+// PDFs with headless Chrome. Usage: `npm run resume:pdf` (builds first). Writes each PDF to
+// public/ so the committed copy stays current, and to out/ so a fresh build ships it.
 // Set CHROME_PATH if Chrome isn't in the usual place.
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, readFileSync, statSync } from "node:fs";
@@ -8,7 +8,10 @@ import { createServer } from "node:http";
 import { extname, join, resolve } from "node:path";
 
 const OUT_DIR = resolve("out");
-const FILE = "brogan-king-resume.pdf";
+const PAGES = [
+  { route: "resume", file: "brogan-king-resume.pdf" },
+  { route: "resume/plain", file: "brogan-king-cv.pdf" },
+];
 const basePath = process.env.BASE_PATH ?? "";
 
 const CHROME_CANDIDATES = [
@@ -21,7 +24,8 @@ const CHROME_CANDIDATES = [
 ].filter(Boolean);
 const chrome = CHROME_CANDIDATES.find((p) => existsSync(p));
 if (!chrome) throw new Error(`Chrome not found. Set CHROME_PATH. Tried:\n${CHROME_CANDIDATES.join("\n")}`);
-if (!existsSync(join(OUT_DIR, "resume", "index.html"))) throw new Error("out/resume/index.html missing. Run `next build` first.");
+for (const { route } of PAGES)
+  if (!existsSync(join(OUT_DIR, route, "index.html"))) throw new Error(`out/${route}/index.html missing. Run \`next build\` first.`);
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".txt": "text/plain", ".json": "application/json" };
 
@@ -36,9 +40,8 @@ const server = createServer((req, res) => {
   res.writeHead(200, { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file));
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const url = `http://127.0.0.1:${server.address().port}${basePath}/resume/`;
+const origin = `http://127.0.0.1:${server.address().port}${basePath}`;
 
-const target = resolve("public", FILE);
 // Async spawn: a sync call would block this process's event loop and the server above.
 const print = (args) =>
   new Promise((ok, fail) => {
@@ -48,8 +51,9 @@ const print = (args) =>
     p.on("exit", (code) => (clearTimeout(timer), code === 0 ? ok() : fail(new Error(`Chrome exited with ${code}`))));
   });
 try {
-  await print(
-    [
+  for (const { route, file } of PAGES) {
+    const target = resolve("public", file);
+    await print([
       "--headless",
       "--disable-gpu",
       ...(process.platform === "linux" ? ["--no-sandbox"] : []),
@@ -57,11 +61,11 @@ try {
       "--hide-scrollbars",
       "--virtual-time-budget=10000",
       `--print-to-pdf=${target}`,
-      url,
-    ],
-  );
+      `${origin}/${route}/`,
+    ]);
+    copyFileSync(target, join(OUT_DIR, file));
+    console.log(`✓ ${file} written to public/ and out/ (${(statSync(target).size / 1024).toFixed(0)} KB)`);
+  }
 } finally {
   server.close();
 }
-copyFileSync(target, join(OUT_DIR, FILE));
-console.log(`✓ ${FILE} written to public/ and out/ (${(statSync(target).size / 1024).toFixed(0)} KB)`);
