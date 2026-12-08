@@ -12,7 +12,7 @@ const jetbrains = localFont({ src: "./fonts/jetbrains-mono-latin.woff2", weight:
 
 export const metadata: Metadata = {
   title: "Brogan King // Projects",
-  description: "Game dev, engine builder and musician. Speed Golf Royale, Mainframe Engine, Dolphin Drive and Demoify.",
+  description: "Game dev, engine builder and musician. Speed Golf Royale, Mainframe Engine, Mainframe Harness and Dolphin Drive.",
 };
 
 export const viewport: Viewport = { themeColor: "#05050c" };

@@ -2,9 +2,9 @@
 
 import type { ComponentType } from "react";
 import { HOBBIES, PROJECTS, type ArtKind } from "@/lib/projects";
-import { DemoifyArt } from "./art/DemoifyArt";
 import { DolphinArt } from "./art/DolphinArt";
 import { EngineArt } from "./art/EngineArt";
+import { HarnessArt } from "./art/HarnessArt";
 import { SgrArt } from "./art/SgrArt";
 import { SoundCloudArt } from "./art/SoundCloudArt";
 import { ProjectPanel, type ArtProps } from "./ProjectPanel";
@@ -13,7 +13,7 @@ const ART: Record<ArtKind, ComponentType<ArtProps>> = {
   sgr: SgrArt,
   engine: EngineArt,
   dolphin: DolphinArt,
-  demoify: DemoifyArt,
+  harness: HarnessArt,
   soundcloud: SoundCloudArt,
 };
 
