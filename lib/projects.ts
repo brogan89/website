@@ -1,5 +1,5 @@
 export type Status = "live" | "building" | "archive";
-export type ArtKind = "sgr" | "engine" | "dolphin" | "demoify" | "soundcloud";
+export type ArtKind = "sgr" | "engine" | "dolphin" | "harness" | "soundcloud";
 
 export type Project = {
   id: ArtKind;
@@ -54,17 +54,17 @@ export const PROJECTS: Project[] = [
     accent: "#38bdf8",
   },
   {
-    id: "demoify",
+    id: "harness",
     index: "03",
-    title: "Demoify",
-    kicker: "web app // github for songs",
-    status: "live",
+    title: "Mainframe Harness",
+    kicker: "ai workflow // desktop app",
+    status: "building",
     description:
-      "Versioned demo sharing for musicians. Share a track under one permanent link, push new versions without breaking it, and collect timestamped feedback from your band.",
-    tags: ["webapp", "music", "cloudflare"],
-    link: "https://demoify.app/",
-    cta: "try demoify",
-    accent: "#ff2fa6",
+      "My AI workflow in one window. Claude Code sessions (typed or dictated) per project and worktree, a full Git GUI with branch graph, hunk staging, PRs and CI, plus docs, just recipes and a terminal. Built on Mainframe Engine.",
+    tags: ["c#", "claude code", "git", "mainframe engine"],
+    link: "https://github.com/Mainframe-Games/mainframe-harness",
+    cta: "view on github",
+    accent: "#a78bfa",
   },
 ];
 
