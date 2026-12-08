@@ -1,8 +1,18 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { asset } from "@/lib/asset";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { ArtProps } from "../ProjectPanel";
+
+// Screenshots from the harness repo, one per view.
+const VIEWS = [
+  { file: "session", label: "claude code session · git panel" },
+  { file: "git", label: "git · branch graph, worktrees, diff" },
+  { file: "docs", label: "docs · workflow gates" },
+  { file: "dictation", label: "dictation · hold ⌥space" },
+];
 
 const SESSION = [
   { text: "> smooth out the ball interpolation jitter", tone: "text-white" },
@@ -12,8 +22,16 @@ const SESSION = [
   { text: "✓ committed · pushed · PR CI green", tone: "text-[#a78bfa]" },
 ];
 
-// The harness screenshot in a window frame, with a Claude Code session that plays out on hover.
-export function HarnessArt({ active }: ArtProps) {
+// The harness views cycling in a window frame, with a Claude Code session that plays out on hover.
+export function HarnessArt({ active, inView }: ArtProps) {
+  const reduce = useReducedMotion();
+  const [view, setView] = useState(0);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const id = setInterval(() => setView((v) => (v + 1) % VIEWS.length), 3200);
+    return () => clearInterval(id);
+  }, [inView, reduce]);
+
   return (
     <div className="absolute inset-0 overflow-hidden rounded-[21px] bg-[#0d0f16]">
       <div className="absolute -top-1/3 -left-1/4 size-[80%] rounded-full bg-[#5eead4] opacity-20 blur-[90px]" />
@@ -28,9 +46,21 @@ export function HarnessArt({ active }: ArtProps) {
           <span className="size-2 rounded-full bg-[#ff5f57]" />
           <span className="size-2 rounded-full bg-[#febc2e]" />
           <span className="size-2 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate font-mono text-[10px] text-white/50">mainframe harness — speed-golf-royale</span>
+          <span className="ml-3 truncate font-mono text-[10px] text-white/50">mainframe harness — {VIEWS[view].label}</span>
         </div>
-        <img src={asset("/media/harness/session.webp")} alt="A Claude Code session in Mainframe Harness" className="w-full" />
+        <div className="relative aspect-[16/10]">
+          {VIEWS.map((v, i) => (
+            <motion.img
+              key={v.file}
+              src={asset(`/media/harness/${v.file}.webp`)}
+              alt={i === view ? `Mainframe Harness: ${v.label}` : ""}
+              className="absolute inset-0 size-full object-cover object-top"
+              initial={false}
+              animate={{ opacity: i === view ? 1 : 0 }}
+              transition={{ duration: 0.8 }}
+            />
+          ))}
+        </div>
         <div className="art-scanlines opacity-30" />
       </motion.div>
 
