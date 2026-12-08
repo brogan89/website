@@ -1,8 +1,18 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { asset } from "@/lib/asset";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import type { ArtProps } from "../ProjectPanel";
+
+// Real-time renders from the engine's Demo project, one scene per system.
+const SCENES = [
+  { file: "basic_3d", label: "basic 3d · pbr, gltf, cascaded shadows" },
+  { file: "physics_3d", label: "physics 3d · jitter2, joints, save slots" },
+  { file: "particles", label: "particles · hdr glow, rain" },
+  { file: "animation_3d", label: "animation 3d · skinned gltf, root motion" },
+];
 
 const BOOT = [
   "$ dotnet new mainframe-game -n Forest",
@@ -11,8 +21,16 @@ const BOOT = [
   "build succeeded · 120 fps · 8.3 ms",
 ];
 
-// The editor screenshot in a window frame, with a terminal that boots on hover.
-export function EngineArt({ active }: ArtProps) {
+// The Demo's scenes cycling in a game window, with a terminal that boots on hover.
+export function EngineArt({ active, inView }: ArtProps) {
+  const reduce = useReducedMotion();
+  const [scene, setScene] = useState(0);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const id = setInterval(() => setScene((s) => (s + 1) % SCENES.length), 3200);
+    return () => clearInterval(id);
+  }, [inView, reduce]);
+
   return (
     <div className="absolute inset-0 overflow-hidden rounded-[21px] bg-[#0b1226]">
       {/* Blueprint dot grid (echoes the logo) */}
@@ -30,9 +48,21 @@ export function EngineArt({ active }: ArtProps) {
           <span className="size-2 rounded-full bg-[#ff5f57]" />
           <span className="size-2 rounded-full bg-[#febc2e]" />
           <span className="size-2 rounded-full bg-[#28c840]" />
-          <span className="ml-3 truncate font-mono text-[10px] text-white/50">mainframe editor — basic_3d.mscene</span>
+          <span className="ml-3 truncate font-mono text-[10px] text-white/50">demo — {SCENES[scene].label}</span>
         </div>
-        <img src={asset("/media/engine/editor.webp")} alt="Mainframe Engine editor" className="w-full" />
+        <div className="relative aspect-video">
+          {SCENES.map((s, i) => (
+            <motion.img
+              key={s.file}
+              src={asset(`/media/engine/${s.file}.webp`)}
+              alt={i === scene ? `Mainframe Engine rendering the Demo's ${s.label} scene in real time` : ""}
+              className="absolute inset-0 size-full object-cover"
+              initial={false}
+              animate={{ opacity: i === scene ? 1 : 0 }}
+              transition={{ duration: 0.8 }}
+            />
+          ))}
+        </div>
         <div className="art-scanlines opacity-30" />
       </motion.div>
 

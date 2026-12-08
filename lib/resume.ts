@@ -140,9 +140,9 @@ export const INDIE: IndieProject[] = [
   {
     title: "Mainframe Engine",
     kicker: "open source · mit",
-    blurb: "A C# engine on Vulkan and .NET 10 with a Godot-style editor, PBR rendering, physics, multiplayer and a built-in DAW. 1,600+ tests.",
-    tech: ["C#", ".NET 10", "Vulkan", "ENet"],
-    url: "https://mainframe-games.github.io/mainframe-engine/",
+    blurb: "A C# game engine on Vulkan and .NET 11: HDR/PBR renderer, Godot-style node tree, physics, animation, navigation, audio and server-authoritative multiplayer.",
+    tech: ["C#", ".NET 11", "Vulkan", "ENet"],
+    url: "https://engine.mainframe.games/",
     accent: "#38bdf8",
   },
   {

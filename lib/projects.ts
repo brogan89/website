@@ -47,9 +47,9 @@ export const PROJECTS: Project[] = [
     kicker: "game engine // open source",
     status: "live",
     description:
-      "A modular C# game engine and Godot-style editor built on Vulkan. Node/scene system, cascaded shadows, physics, audio, server-authoritative multiplayer and an editor built with the engine's own UI.",
-    tags: ["c#", ".net 10", "vulkan", "mit"],
-    link: "https://mainframe-games.github.io/mainframe-engine/",
+      "A C# game engine on Vulkan and .NET 11. HDR/PBR renderer with full post-processing, a Godot-style node tree, Jitter2 and Box2D physics, animation, navigation, audio, game UI and server-authoritative multiplayer. Your game is a plain .NET program with the engine inside it.",
+    tags: ["c#", ".net 11", "vulkan", "mit"],
+    link: "https://engine.mainframe.games/",
     cta: "explore the engine",
     accent: "#38bdf8",
   },
