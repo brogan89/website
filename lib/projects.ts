@@ -1,5 +1,5 @@
 export type Status = "live" | "building" | "archive";
-export type ArtKind = "sgr" | "engine" | "dolphin" | "harness" | "soundcloud";
+export type ArtKind = "sgr" | "engine" | "dolphin" | "soundcloud";
 
 export type Project = {
   id: ArtKind;
@@ -52,19 +52,6 @@ export const PROJECTS: Project[] = [
     link: "https://engine.mainframe.games/",
     cta: "explore the engine",
     accent: "#38bdf8",
-  },
-  {
-    id: "harness",
-    index: "03",
-    title: "Mainframe Harness",
-    kicker: "ai workflow // desktop app",
-    status: "building",
-    description:
-      "My AI workflow in one window. Claude Code sessions (typed or dictated) per project and worktree, a full Git GUI with branch graph, hunk staging, PRs and CI, plus docs, just recipes and a terminal. Built on Mainframe Engine.",
-    tags: ["c#", "claude code", "git", "mainframe engine"],
-    link: "https://github.com/Mainframe-Games/mainframe-harness",
-    cta: "view on github",
-    accent: "#a78bfa",
   },
 ];
 
