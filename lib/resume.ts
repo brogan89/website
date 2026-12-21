@@ -145,14 +145,6 @@ export const INDIE: IndieProject[] = [
     url: "https://engine.mainframe.games/",
     accent: "#38bdf8",
   },
-  {
-    title: "Mainframe Harness",
-    kicker: "ai workflow · open source",
-    blurb: "My AI development workflow as a desktop app: Claude Code sessions per project and worktree, a full Git GUI with PRs and CI, docs and build recipes. Built on Mainframe Engine.",
-    tech: ["C#", ".NET", "Claude Code", "Git"],
-    url: "https://github.com/Mainframe-Games/mainframe-harness",
-    accent: "#a78bfa",
-  },
 ];
 
 export const SKILLS: { label: string; items: string[] }[] = [
